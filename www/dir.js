@@ -41,7 +41,8 @@ function errTxt(m){m=String(m||'');
   if(m.includes('busy'))return 'السيرفر مشغول، حاول بعد دقائق';
   if(m.includes('date_range'))return 'تاريخ غير صحيح (المدة لا تزيد عن 30 يوم، والنهاية بعد البداية)';
   if(m.includes('not_admin'))return 'كود الإدارة غير صحيح';
-  if(m.includes('Failed to fetch')||m.includes('NetworkError')||m.includes('Load failed'))return 'ما اكو اتصال بالإنترنت';
+  if(m.includes('Failed to fetch')||m.includes('NetworkError')||m.includes('Load failed'))return navigator.onLine===false?'ما اكو اتصال بالإنترنت':'السيرفر ما يستجيب حالياً، حاول بعد شوية';
+  if(/HTTP 5\d\d|paused|upstream|not available/i.test(m))return 'السيرفر متوقف مؤقتاً، حاول بعد شوية';
   if(m.includes('check constraint'))return 'تأكد من البيانات المكتوبة';
   return 'صار خطأ: '+m.slice(0,120)}
 const configured=()=>!!(CFG.supabaseUrl&&CFG.supabaseKey);
