@@ -96,13 +96,15 @@ jobs:
         with: { path: files, merge-multiple: true }
       - id: v
         run: echo "ver=$(npm pkg get version | tr -d '\"')" >> $GITHUB_OUTPUT
+      - name: Windows ZIP (installer + welcome + instructions)
+        run: python3 resources/zip/make-zip.py "${{ steps.v.outputs.ver }}" files files
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.v.outputs.ver }}
           name: فواتح ومناسبات IBRA v${{ steps.v.outputs.ver }}
           body: |
             **فواتح ومناسبات IBRA** — دليل الفواتح والمناسبات، ودفتر الفضل.
-            - 🪟 الحاسبة: ملف Setup للتنصيب، أو portable يشتغل بدون تنصيب
+            - 🪟 الحاسبة: الملف المضغوط Windows.zip (التنصيب + تعليمات)، أو portable يشتغل بدون تنصيب
             - 🤖 أندرويد: ملف APK
             - 🍎 آيفون: ملف IPA غير موقّع — وقّعه بشهادتك وثبّته
             برمجة وتطوير ابراهيم الخزرجي — https://ibraprogram.netlify.app/
